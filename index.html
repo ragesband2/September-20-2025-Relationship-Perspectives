@@ -1,0 +1,235 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Perspectives</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .image-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+        img {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 5px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #666;
+        }
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.5); }
+            50% { filter: hue-rotate(180deg) saturate(1); }
+            75% { filter: hue-rotate(270deg) saturate(1.5); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px #ff0000; }
+            50% { box-shadow: 0 0 20px #ffff00, 0 0 30px #ff0000; }
+            100% { box-shadow: 0 0 5px #ff0000; }
+        }
+        .animate-text {
+            animation: colorShift 2s ease-in-out infinite;
+        }
+        .glow-element {
+            animation: glowEffect 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table id="relationshipTable">
+            <thead>
+                <tr>
+                    <th>Perspektiba</th>
+                    <th>Mga Salita</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-text="Mahal ko sina Reinalyn, Pearl, Veronica, Ricel, Reychelle. Ayoko na sa ex, gusto ko sila loyal. Kapag sila nangalahati sa ere, kasalanan nila yun. Sila yung first among the first lovers, basta akin. Mahal ko sila polygamy!">
+                    <td>Polygamy Perspective</td>
+                    <td class="clickable">Mahal ko sina Reinalyn, Pearl, Veronica, Ricel, Reychelle. Ayoko na sa ex, gusto ko sila loyal. Kapag sila nangalahati sa ere, kasalanan nila yun. Sila yung first among the first lovers, basta akin. Mahal ko sila polygamy!</td>
+                </tr>
+                <tr data-text="Hindi kita mahal monogamy, hindi kita mahal bigamy, hindi kita mahal adultery. Sawa nako maging tanga. 1 is to 1 daw sirang plaka ka ba? Kapag ayaw mo na edi ayaw ko rin.">
+                    <td>Against Monogamy</td>
+                    <td class="clickable">Hindi kita mahal monogamy, hindi kita mahal bigamy, hindi kita mahal adultery. Sawa nako maging tanga. 1 is to 1 daw sirang plaka ka ba? Kapag ayaw mo na edi ayaw ko rin.</td>
+                </tr>
+                <tr data-text="Marami masaya kapag isa tanga. Iwan si ex, hanap ako iba. Ex vs bago. Hindi makamove on vs nakamove on. Ex na nga baka may iba. Kasi ang gusto nina third party. Iwan si ex, focus sa bago. Para bagong taon bagong ex.">
+                    <td>Moving On Perspective</td>
+                    <td class="clickable">Marami masaya kapag isa tanga. Iwan si ex, hanap ako iba. Ex vs bago. Hindi makamove on vs nakamove on. Ex na nga baka may iba. Kasi ang gusto nina third party. Iwan si ex, focus sa bago. Para bagong taon bagong ex.</td>
+                </tr>
+                <tr data-text="Kapag sya hayop mas hayop kung iba walang nagparamdam sayo. Bato sa bato, utak sa utak. Masaya sa isa edi ayoko na. Lahatin mo yung timpla sa utak purol better 50/50 mangalahati para walang ex kinasal kay third party.">
+                    <td>Relationship Dynamics</td>
+                    <td class="clickable">Kapag sya hayop mas hayop kung iba walang nagparamdam sayo. Bato sa bato, utak sa utak. Masaya sa isa edi ayoko na. Lahatin mo yung timpla sa utak purol better 50/50 mangalahati para walang ex kinasal kay third party.</td>
+                </tr>
+                <tr data-text="Kung titingin ka sa isa pakisabi sa kanya putangina yoko na maging loyal paulit ulit nalang isa ginawang tanga bigyan kita ng mga kalahating milyon masaya ka na putangina. Mahal ko sila, mahal ko sila polygamy!!!!">
+                    <td>Emotional Expression</td>
+                    <td class="clickable">Kung titingin ka sa isa pakisabi sa kanya putangina yoko na maging loyal paulit ulit nalang isa ginawang tanga bigyan kita ng mga kalahating milyon masaya ka na putangina. Mahal ko sila, mahal ko sila polygamy!!!!</td>
+                </tr>
+                <tr data-text="Akin silang lahat, akin ay akin!!!!! Payag ako mangalahati sila sa ere basta hindi sila adultery concubinage lahat loyal lahat ng timpla ng utak at puso sakin nayun. Walang mang-aagaw sa love na meron kami mahal ko sila gayuma ka damihin natin ang ating third parties sa ere.">
+                    <td>Ownership Perspective</td>
+                    <td class="clickable">Akin silang lahat, akin ay akin!!!!! Payag ako mangalahati sila sa ere basta hindi sila adultery concubinage lahat loyal lahat ng timpla ng utak at puso sakin nayun. Walang mang-aagaw sa love na meron kami mahal ko sila gayuma ka damihin natin ang ating third parties sa ere.</td>
+                </tr>
+                <tr data-text="Katakot ma-taken sa iba kasi kapag nakarating ito kayna third wheel ex mo ba ito kapag ex kaba nakamove on nako kaya break na tayo wag nyo pagkalat kapag nalaman kong bisto ito ng iba 2 choices ayusin mo o hindi kung hindi mo aayusin wasak sya isipan natin.">
+                    <td>Third Wheel Perspective</td>
+                    <td class="clickable">Katakot ma-taken sa iba kasi kapag nakarating ito kayna third wheel ex mo ba ito kapag ex kaba nakamove on nako kaya break na tayo wag nyo pagkalat kapag nalaman kong bisto ito ng iba 2 choices ayusin mo o hindi kung hindi mo aayusin wasak sya isipan natin.</td>
+                </tr>
+                <tr data-text="Iwan si ex, mahal ko sila polygamy, akin akin. Ipatupad sa Pilipinas Article 69.69 Akin sila bahala sila sa buhay nila voting sona express ways ka ba mahal ko sila yoko sa babaeng kaibigan maging kabit ako nina boyfriends mali yun.... kasi exes kinasal sa mga third parties...">
+                    <td>Social Commentary</td>
+                    <td class="clickable">Iwan si ex, mahal ko sila polygamy, akin akin. Ipatupad sa Pilipinas Article 69.69 Akin sila bahala sila sa buhay nila voting sona express ways ka ba mahal ko sila yoko sa babaeng kaibigan maging kabit ako nina boyfriends mali yun.... kasi exes kinasal sa mga third parties...</td>
+                </tr>
+                <tr data-text="Kapag ako nagalit matuto ka mangalahati matuto ka magHIV matuto ka mangalunya mahal ko mga nanay ko mahal ko mga karelasyon ko sa ere. Si Bongbong Marcos sya na magdecide sa vote... kasi kahit ako lahat sila sa isla nangalahati na kapag naiwan ang isa iwan ang exes nilang lahat kapag kasalanan nina exes kasalanan nina exes na adultery nina third parties kaya lahat kami concubinage sa polygamy.....">
+                    <td>Political View</td>
+                    <td class="clickable">Kapag ako nagalit matuto ka mangalahati matuto ka magHIV matuto ka mangalunya mahal ko mga nanay ko mahal ko mga karelasyon ko sa ere. Si Bongbong Marcos sya na magdecide sa vote... kasi kahit ako lahat sila sa isla nangalahati na kapag naiwan ang isa iwan ang exes nilang lahat kapag kasalanan nina exes kasalangan nina exes na adultery nina third parties kaya lahat kami concubinage sa polygamy.....</td>
+                </tr>
+                <tr data-text="Ibatas na itong siglo 30 years heartbreak 30 trillion jowas infinity. Then after that yung mga table nayan kapag na-click may images din yan please then kapag na-click texts pati pictures na may hue saturation 2 seconds ease duration glow palitan kulay paulit-ulit sasalita ai voices please!!!!!! No skips please!!!!! Lahat ng mga sinabi ko dito gagawin mo ok!!!!!">
+                    <td>Final Statement</td>
+                    <td class="clickable">Ibatas na itong siglo 30 years heartbreak 30 trillion jowas infinity. Then after that yung mga table nayan kapag na-click may images din yan please then kapag na-click texts pati pictures na may hue saturation 2 seconds ease duration glow palitan kulay paulit-ulit sasalita ai voices please!!!!!! No skips please!!!!! Lahat ng mga sinabi ko dito gagawin mo ok!!!!!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="image-container" id="imageContainer">
+        <span class="close-btn" onclick="closeImage()">&times;</span>
+        <img id="displayedImage" src="" alt="Related Image">
+    </div>
+
+    <script>
+        // Array of image sources
+        const images = [
+            'https://picsum.photos/seed/person1/300/200.jpg',
+            'https://picsum.photos/seed/person2/300/200.jpg',
+            'https://picsum.photos/seed/person3/300/200.jpg',
+            'https://picsum.photos/seed/person4/300/200.jpg',
+            'https://picsum.photos/seed/person5/300/200.jpg',
+            'https://picsum.photos/seed/person6/300/200.jpg',
+            'https://picsum.photos/seed/person7/300/200.jpg',
+            'https://picsum.photos/seed/person8/300/200.jpg',
+            'https://picsum.photos/seed/person9/300/200.jpg',
+            'https://picsum.photos/seed/person10/300/200.jpg'
+        ];
+
+        // Add click event listeners to clickable cells
+        document.querySelectorAll('.clickable').forEach((cell, index) => {
+            cell.addEventListener('click', function() {
+                // Show overlay and image container
+                document.getElementById('overlay').style.display = 'block';
+                document.getElementById('imageContainer').style.display = 'block';
+                
+                // Display random image
+                const randomIndex = Math.floor(Math.random() * images.length);
+                document.getElementById('displayedImage').src = images[randomIndex];
+                
+                // Animate text
+                animateText(this.textContent);
+                
+                // Speak text
+                speakText(this.textContent);
+            });
+        });
+
+        // Close image function
+        function closeImage() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('imageContainer').style.display = 'none';
+        }
+
+        // Text animation function
+        function animateText(text) {
+            // Remove existing animations
+            document.querySelectorAll('.animate-text, .glow-element').forEach(el => {
+                el.classList.remove('animate-text', 'glow-element');
+            });
+            
+            // Split text into words and wrap each word
+            const words = text.split(' ');
+            const animatedText = words.map(word => 
+                `<span class="animate-text glow-element">${word}</span>`
+            ).join(' ');
+            
+            // Replace cell content with animated text
+            event.target.innerHTML = animatedText;
+            
+            // After animation, restore original text
+            setTimeout(() => {
+                event.target.innerHTML = text;
+            }, 6000);
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Speak text
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Text-to-speech not supported");
+            }
+        }
+
+        // Close image when clicking overlay
+        document.getElementById('overlay').addEventListener('click', closeImage);
+    </script>
+</body>
+</html>
